@@ -35,6 +35,18 @@ delete each item. It also shows a live breakdown of RAM usage.
 Sizes are allocated disk blocks, so iCloud files that are not downloaded count as ~0
 and hard links are counted once.
 
+## Install
+
+Install the latest Apple Silicon release from GitHub into `/Applications`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sibansal/imposter/main/scripts/install.sh | bash
+```
+
+This downloads the latest `.dmg` release from `sibansal/imposter`, installs
+`Imposter.app` into `/Applications`, clears Gatekeeper quarantine attributes, and
+verifies the code signature.
+
 ## Build and run
 
 Requires Rust (`curl https://sh.rustup.rs -sSf | sh`).
@@ -45,11 +57,14 @@ cargo run --release -- ~/Projects   # open and scan a folder right away
 cargo run --release -- --report ~/Library   # text report in the terminal, no window
 ```
 
-### Make a .app
+### Make a .app or release DMG
 
 ```sh
 ./scripts/bundle.sh
 cp -R dist/Imposter.app /Applications/
+
+# Or package a signed .dmg, .zip, and SHA256SUMS.txt
+./scripts/release.sh
 ```
 
 ### Full Disk Access
@@ -71,6 +86,9 @@ read.
 | `src/app.rs`      | The egui user interface                                    |
 | `src/icon.rs`     | Renders `assets/icon.svg` for the window, sidebar and `.icns` |
 | `assets/icon.svg` | App icon source (Space Map blocks under a precision loupe)    |
+| `scripts/bundle.sh` | Builds `dist/Imposter.app` and compiles the `.icns` icon   |
+| `scripts/release.sh` | Runs tests and packages `.dmg`, `.zip`, and SHA-256 checksums |
+| `scripts/install.sh` | Downloads the latest GitHub release and installs to `/Applications` |
 
 To add a cleanup rule, add a line to `name_rule`, `home_rule` or `abs_rule` in
 `src/rules.rs`.
