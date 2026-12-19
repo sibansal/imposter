@@ -70,26 +70,66 @@ else
 
   if command -v curl >/dev/null 2>&1; then
     if [ -n "${IMPOSTER_VERSION:-}" ]; then
-      TAG="${IMPOSTER_VERSION#v}"
-      TAG="v${TAG}"
+      TAG="v${IMPOSTER_VERSION#v}"
       RELEASE_JSON="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/tags/${TAG}" 2>/dev/null || true)"
     else
       RELEASE_JSON="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null || true)"
+      # /releases/latest excludes pre-releases; fall back to the latest published release (including pre-releases)
+      if [ -z "$RELEASE_JSON" ]; then
+        RELEASE_JSON="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases?per_page=10" 2>/dev/null || true)"
+      fi
     fi
   fi
 
   if [ -n "$RELEASE_JSON" ]; then
-    VERSION="$(echo "$RELEASE_JSON" | grep -m1 '"tag_name":' | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/' || true)"
-    DMG_URL="$(echo "$RELEASE_JSON" | grep -m1 '"browser_download_url":.*\.dmg"' | sed -E 's/.*"browser_download_url": *"([^"]+)".*/\1/' || true)"
-    ZIP_URL="$(echo "$RELEASE_JSON" | grep -m1 '"browser_download_url":.*\.zip"' | sed -E 's/.*"browser_download_url": *"([^"]+)".*/\1/' || true)"
+    # Extract tag_name, .dmg URL, and .zip URL from the first non-draft release object.
+    IFS=$'\t' read -r VERSION DMG_URL ZIP_URL <<EOF || true
+$(printf '%s\n' "$RELEASE_JSON" | awk '
+      function flush() {
+        if (!found && tag != "" && draft != "true" && (dmg != "" || zip != "")) {
+          printf "%s\t%s\t%s\n", tag, dmg, zip
+          found = 1
+        }
+        tag = ""; draft = ""; dmg = ""; zip = ""
+      }
+      /"tag_name":/ {
+        if (found) next
+        if (tag != "") flush()
+        if (found) next
+        val = $0
+        sub(/.*"tag_name":[[:space:]]*"/, "", val)
+        sub(/".*/, "", val)
+        tag = val
+      }
+      /"draft":/ {
+        if (found) next
+        val = $0
+        sub(/.*"draft":[[:space:]]*/, "", val)
+        sub(/[,}].*/, "", val)
+        draft = val
+      }
+      /"browser_download_url":/ {
+        if (found) next
+        val = $0
+        sub(/.*"browser_download_url":[[:space:]]*"/, "", val)
+        sub(/".*/, "", val)
+        if (val ~ /\.dmg$/ && dmg == "") dmg = val
+        if (val ~ /\.zip$/ && zip == "") zip = val
+      }
+      END {
+        if (!found) flush()
+      }
+    ')
+EOF
   fi
 
-  # Fallback if API rate-limited or no release marked latest
+  # Fallback if API rate-limited or unreachable
   if [ -z "$DMG_URL" ] && [ -z "$ZIP_URL" ]; then
-    RAW_VER="${IMPOSTER_VERSION:-v0.1.0}"
+    RAW_VER="${IMPOSTER_VERSION:-v0.1.0-beta}"
     TAG="v${RAW_VER#v}"
     VERSION="$TAG"
-    DMG_URL="https://github.com/${REPO}/releases/download/${TAG}/Imposter-${TAG}-arm64.dmg"
+    BASE_TAG="${TAG%%-*}"
+    DMG_URL="https://github.com/${REPO}/releases/download/${TAG}/Imposter-${BASE_TAG}-arm64.dmg"
   fi
 
   echo -e "==> Target Version: ${GREEN}${VERSION:-latest}${RESET}"
@@ -99,7 +139,7 @@ else
     DMG_PATH="${TEMP_DIR}/Imposter.dmg"
     echo -e "==> Downloading Imposter disk image..."
     if ! curl -fL --progress-bar "$DMG_URL" -o "$DMG_PATH"; then
-      ALT_DMG_URL="https://github.com/${REPO}/releases/download/${VERSION}/Imposter-${VERSION#v}-arm64.dmg"
+      ALT_DMG_URL="https://github.com/${REPO}/releases/download/${VERSION}/Imposter-${VERSION}-arm64.dmg"
       echo -e "==> Retrying with alternate artifact path: ${ALT_DMG_URL}..."
       curl -fL --progress-bar "$ALT_DMG_URL" -o "$DMG_PATH"
     fi
