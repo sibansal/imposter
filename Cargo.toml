@@ -1,0 +1,15 @@
+[package]
+name = "imposter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.38.1"
+egui = "0.38.1"
+libc = "0.2.191"
+png = "0.18"
+rayon = "1.12.0"
+resvg = "0.51.0"
+rfd = "0.18.0"
+sysinfo = "0.40.5"
+trash = "5.4.2"
