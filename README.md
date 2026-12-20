@@ -6,6 +6,20 @@ Imposter scans your disk in parallel, sorts every byte into a category (caches, 
 artifacts, Docker images, app data, backups, media…) and tells you how risky it is to
 delete each item. It also shows a live breakdown of RAM usage.
 
+**Website:** [imposter.sibansal.dev](https://imposter.sibansal.dev/)
+
+![Imposter Overview: disk used, safe to clean, category breakdown and deletion risk](docs/screenshots/overview.jpg)
+
+## Screenshots
+
+| Categories | Space Map |
+|------------|-----------|
+| ![Categories view with risk badges for each item](docs/screenshots/categories.jpg) | ![Space Map treemap coloured by category](docs/screenshots/spacemap.jpg) |
+
+**Memory (RAM)**
+
+![Memory view with pressure, breakdown, usage history and top processes](docs/screenshots/memory.jpg)
+
 ## Features
 
 - **Overview**: disk usage, how much is safe to clean, a category breakdown and the
