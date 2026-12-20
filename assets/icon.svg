@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Imposter: modern minimal Space Map blocks with a precision loupe isolating the outlier. -->
+  <defs>
+    <!-- Deep obsidian-indigo squircle base -->
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#191E2E"/>
+      <stop offset="0.55" stop-color="#111522"/>
+      <stop offset="1" stop-color="#0B0D15"/>
+    </linearGradient>
+
+    <!-- Subtle ambient glow matching the app's cyan/violet accents -->
+    <radialGradient id="ambient" cx="0.58" cy="0.58" r="0.58">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.28"/>
+      <stop offset="0.48" stop-color="#22D3EE" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Muted dark-glass tiles with clear contrast against the base -->
+    <linearGradient id="tileMuted" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#323B57"/>
+      <stop offset="1" stop-color="#22283E"/>
+    </linearGradient>
+
+    <!-- Signature cyan-to-violet gradient for the isolated "imposter" block -->
+    <linearGradient id="tileAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#5B6CFF"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+
+    <!-- Frosted silver-white gradient for the loupe frame and handle -->
+    <linearGradient id="loupeStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#E2E8F0"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Subtle optical lens sheen -->
+    <linearGradient id="lensSheen" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Soft glow behind the imposter block -->
+    <radialGradient id="tileGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#7C5CFF" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="lensClip">
+      <circle cx="572" cy="572" r="158"/>
+    </clipPath>
+  </defs>
+
+  <!-- macOS icon body (824x824 centered on 1024x1024 canvas) -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#ambient)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- Soft glow behind the imposter block -->
+  <circle cx="572" cy="572" r="212" fill="url(#tileGlow)"/>
+
+  <!-- Minimal 3-tile Space Map / memory blocks -->
+  <g>
+    <rect x="250" y="250" width="196" height="420" rx="44" fill="url(#tileMuted)"/>
+    <rect x="251.5" y="251.5" width="193" height="417" rx="42.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+
+    <rect x="474" y="250" width="196" height="196" rx="44" fill="url(#tileMuted)"/>
+    <rect x="475.5" y="251.5" width="193" height="193" rx="42.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+
+    <rect x="474" y="474" width="196" height="196" rx="44" fill="url(#tileAccent)"/>
+  </g>
+
+  <!-- Magnified optical view inside the loupe -->
+  <g clip-path="url(#lensClip)">
+    <circle cx="572" cy="572" r="158" fill="#0B0E18"/>
+    <g transform="translate(572 572) scale(1.08) translate(-572 -572)">
+      <rect x="250" y="250" width="196" height="420" rx="44" fill="url(#tileMuted)"/>
+      <rect x="474" y="250" width="196" height="196" rx="44" fill="url(#tileMuted)"/>
+      <rect x="474" y="474" width="196" height="196" rx="44" fill="url(#tileAccent)"/>
+    </g>
+    <circle cx="572" cy="572" r="158" fill="url(#lensSheen)"/>
+  </g>
+
+  <!-- Minimalist precision loupe -->
+  <line x1="686" y1="686" x2="758" y2="758" stroke="url(#loupeStroke)" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="572" cy="572" r="158" fill="none" stroke="url(#loupeStroke)" stroke-width="24"/>
+</svg>

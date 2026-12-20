@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imposter — Storage &amp; Memory Analyzer for Apple Silicon Macs</title>
+  <meta name="description" content="Imposter is a native storage and memory analyzer for Apple silicon Macs, written in Rust. It scans your disk in parallel, sorts every byte into a category and tells you how risky it is to delete each item.">
+  <meta name="theme-color" content="#061316">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Imposter — Storage &amp; Memory Analyzer for Apple Silicon Macs">
+  <meta property="og:description" content="Find what is filling your Mac, and how safe it is to delete. A native Rust app with risk ratings, a Space Map treemap and a live RAM breakdown.">
+  <meta property="og:image" content="assets/screenshot-overview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Theme Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient background glow layers -->
+  <div class="bg-grid"></div>
+  <div class="blob-tl"></div>
+  <div class="blob-br"></div>
+
+  <div class="page-shell">
+    <!-- Navigation Bar -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="index.html" class="brand-link">
+          <img src="assets/icon.svg" alt="Imposter logo" class="brand-icon">
+          <span>Imposter</span>
+          <span class="brand-badge">v0.1.0</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#showcase" class="nav-link">Showcase</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#risk" class="nav-link">Risk ratings</a></li>
+          <li><a href="#install" class="nav-link">Install</a></li>
+          <li><a href="https://sibansal.dev/" target="_blank" rel="noopener noreferrer" class="nav-link">sibansal.dev ↗</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="https://github.com/sibansal/imposter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-pill-wrap">
+            <span class="tag">
+              <span class="status-dot yellow"></span>
+              macOS Apple Silicon (M1/M2/M3/M4) • v0.1.0 beta
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Find what's filling your Mac, <br>
+            <span class="gradient-text">and how safe it is to delete.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Imposter scans your disk in parallel, sorts every byte into a category (caches, build artifacts, Docker images, app data, backups, media) and rates the risk of deleting each item. It also shows a live breakdown of your RAM. Native, fast and written in Rust.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="https://github.com/sibansal/imposter/releases/download/v0.1.0-beta/Imposter-v0.1.0-arm64.dmg" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download for macOS (.dmg)
+            </a>
+            <a href="#showcase" class="btn btn-secondary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              View Screenshots
+            </a>
+          </div>
+
+          <div class="hero-specs-strip">
+            <div class="hero-spec-item"><span class="status-dot green"></span><span>Parallel scanner (rayon)</span></div>
+            <div class="hero-spec-item"><span class="status-dot green"></span><span>24 categories</span></div>
+            <div class="hero-spec-item"><span class="status-dot green"></span><span>5-level risk rating</span></div>
+            <div class="hero-spec-item"><span class="status-dot green"></span><span>Deletes to Trash</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshot Showcase Section -->
+      <section id="showcase" class="showcase-section">
+        <div class="container">
+          <div class="showcase-header">
+            <div class="section-heading" style="justify-content: center; margin-bottom: 1rem;">
+              <span class="bar"></span>
+              <h2>Product Showcase</h2>
+            </div>
+            <p class="section-sub">
+              One window for your disk and your memory: what is using space, what it is, and whether you can let it go.
+            </p>
+
+            <div class="showcase-tabs" role="tablist">
+              <button class="showcase-tab active" role="tab" aria-selected="true" data-target="overview">Overview</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-target="categories">Categories</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-target="spacemap">Space Map</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-target="memory">Memory (RAM)</button>
+            </div>
+          </div>
+
+          <div class="showcase-window plain">
+            <div class="window-header">
+              <div class="window-title" id="showcase-title">Imposter — Overview</div>
+              <div class="window-meta">
+                <span class="tag" id="showcase-badge">Disk scan</span>
+              </div>
+            </div>
+            <div class="window-viewport">
+              <img id="showcase-image" class="window-image" src="assets/screenshot-overview.jpg" width="1800" height="1128"
+                   alt="Imposter Overview: disk used, safe to clean, category breakdown and deletion risk">
+            </div>
+            <div class="window-caption">
+              <span id="showcase-caption-text">Disk used, what is safe to clean, where your space goes and the biggest quick wins.</span>
+              <span class="tag"><span class="status-dot green"></span>Real app, real scan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="features-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="bar"></span>
+            <h2>Everything you need to reclaim space</h2>
+          </div>
+          <p class="section-sub">Not just how big things are. What they are, and what happens if you delete them.</p>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+              </div>
+              <h3 class="feature-title">Overview at a glance</h3>
+              <p class="feature-desc">Disk usage, how much is safe to clean, a category breakdown and the biggest quick wins, all on one screen after a single scan.</p>
+              <div class="feature-footer"><span class="tag">Overview</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
+              <h3 class="feature-title">24 categories</h3>
+              <p class="feature-desc">Caches, build artifacts, Docker and VMs, package caches, app data, backups, media and more. Each comes with a description, what deleting it does, and every item inside sorted by size.</p>
+              <div class="feature-footer"><span class="tag">Categories</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 class="feature-title">Risk rating for every item</h3>
+              <p class="feature-desc">Safe, Low risk, Review, High risk or Protected. A folder takes the highest risk of anything inside it, so you never clear a Photos library by accident.</p>
+              <div class="feature-footer"><span class="tag">5 levels</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M12 12h9"/><path d="M16.5 12v9"/></svg>
+              </div>
+              <h3 class="feature-title">Space Map</h3>
+              <p class="feature-desc">A zoomable, squarified treemap of any folder, coloured by category. Click a block to dive in; bigger blocks use more space.</p>
+              <div class="feature-footer"><span class="tag">Treemap</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+              </div>
+              <h3 class="feature-title">Largest Files</h3>
+              <p class="feature-desc">The 3,000 biggest files on the scanned volume, filterable by name and by risk, so the forgotten 20 GB download is one search away.</p>
+              <div class="feature-footer"><span class="tag">Top 3,000</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              </div>
+              <h3 class="feature-title">Live memory (RAM)</h3>
+              <p class="feature-desc">App, wired, compressed and cached memory, memory pressure, swap and usage history. Top processes are marked as safe to quit, background or part of macOS.</p>
+              <div class="feature-footer"><span class="tag">Refreshes every 2s</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              </div>
+              <h3 class="feature-title">Safe deletion</h3>
+              <p class="feature-desc">Items go to the Trash, so you can restore them. Items already in the Trash can be removed for good. Protected items can't be deleted at all.</p>
+              <div class="feature-footer"><span class="tag">Restorable</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+              </div>
+              <h3 class="feature-title">Honest sizes, native speed</h3>
+              <p class="feature-desc">Sizes are allocated disk blocks: iCloud files that aren't downloaded count as ~0 and hard links are counted once. Built in Rust with a parallel scanner.</p>
+              <div class="feature-footer"><span class="tag">Rust · egui</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk ratings -->
+      <section id="risk" class="arch-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="bar"></span>
+            <h2>Know before you delete</h2>
+          </div>
+          <p class="section-sub">Every item gets one of five ratings, based on whether macOS or your apps can bring it back.</p>
+
+          <div class="risk-list">
+            <div class="risk-row">
+              <span class="risk-badge risk-safe">Safe</span>
+              <p>Regenerated automatically: caches, logs, <code>node_modules</code>, DerivedData. Deleting frees space with no lasting effect.</p>
+            </div>
+            <div class="risk-row">
+              <span class="risk-badge risk-low">Low risk</span>
+              <p>Re-downloaded or rebuilt on demand: package caches, installers. First use afterwards may be slower.</p>
+            </div>
+            <div class="risk-row">
+              <span class="risk-badge risk-review">Review</span>
+              <p>Personal files, downloads, VMs and toolchains. Check before deleting.</p>
+            </div>
+            <div class="risk-row">
+              <span class="risk-badge risk-high">High risk</span>
+              <p>App data and libraries. Deleting can lose data or break apps.</p>
+            </div>
+            <div class="risk-row">
+              <span class="risk-badge risk-protected">Protected</span>
+              <p>Managed by macOS or an app: Photos library, Keychains, system files. Imposter won't delete it.</p>
+            </div>
+          </div>
+          <p class="risk-note">A folder takes the highest risk of anything inside it, so <code style="font-family: var(--font-mono);">~/Pictures</code> is Protected when it contains a Photos library.</p>
+        </div>
+      </section>
+
+      <!-- Install -->
+      <section id="install" class="arch-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="bar"></span>
+            <h2>Install in one line</h2>
+          </div>
+
+          <div class="arch-container">
+            <div class="steps-list">
+              <div class="step-item">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                  <h3>Run the installer</h3>
+                  <p>It downloads the latest Apple silicon <code>.dmg</code> from GitHub Releases and copies <code>Imposter.app</code> into <code>/Applications</code>.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                  <h3>Verified on the way in</h3>
+                  <p>The script clears Gatekeeper quarantine attributes and verifies the app's code signature.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                  <h3>Grant Full Disk Access (optional)</h3>
+                  <p>To see Mail, Messages, Safari and other apps' containers, add Imposter in System Settings › Privacy &amp; Security › Full Disk Access. The Overview links straight there.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">04</div>
+                <div class="step-content">
+                  <h3>Scan and clean</h3>
+                  <p>Pick your home folder or any folder, review what was found, and send what you don't need to the Trash.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="terminal-card tilt-card">
+              <div class="terminal-header">
+                <span>zsh — install</span>
+                <span>arm64</span>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-line"><span class="terminal-comment"># Install the latest release into /Applications</span></div>
+                <div class="terminal-line"><span class="terminal-prompt">$</span><span class="terminal-highlight">curl -fsSL https://raw.githubusercontent.com/sibansal/imposter/main/scripts/install.sh | bash</span></div>
+                <div class="terminal-line">&nbsp;</div>
+                <div class="terminal-line"><span class="terminal-comment"># Or build from source (needs Rust)</span></div>
+                <div class="terminal-line"><span class="terminal-prompt">$</span><span>cargo run --release</span></div>
+                <div class="terminal-line"><span class="terminal-prompt">$</span><span>cargo run --release -- ~/Projects</span></div>
+                <div class="terminal-line">&nbsp;</div>
+                <div class="terminal-line"><span class="terminal-comment"># Text report in the terminal, no window</span></div>
+                <div class="terminal-line"><span class="terminal-prompt">$</span><span>cargo run --release -- --report ~/Library</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-box">
+            <h2 class="cta-title">Unmask what's eating your disk</h2>
+            <p class="cta-desc">Free and open source. Apple silicon, macOS, one line to install.</p>
+
+            <div class="install-cmd">
+              <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/sibansal/imposter/main/scripts/install.sh | bash</code>
+              <button class="copy-btn" data-copy="install-cmd" type="button">Copy</button>
+            </div>
+
+            <div class="hero-cta-group" style="margin-bottom: 0;">
+              <a href="https://github.com/sibansal/imposter/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                GitHub Releases
+              </a>
+              <a href="https://github.com/sibansal/imposter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                View Source on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h4><img src="assets/icon.svg" alt="" width="24" height="24"> Imposter</h4>
+            <p>A native storage and memory analyzer for Apple silicon Macs, written in Rust.</p>
+            <span class="tag"><span class="status-dot green"></span>Open Source Mac App</span>
+          </div>
+
+          <div class="footer-col">
+            <h5>Navigation</h5>
+            <ul class="footer-links">
+              <li><a href="#showcase" class="footer-link">Showcase</a></li>
+              <li><a href="#features" class="footer-link">Features</a></li>
+              <li><a href="#risk" class="footer-link">Risk ratings</a></li>
+              <li><a href="#install" class="footer-link">Install</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Project</h5>
+            <ul class="footer-links">
+              <li><a href="https://github.com/sibansal/imposter/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases ↗</a></li>
+              <li><a href="https://github.com/sibansal/imposter" target="_blank" rel="noopener noreferrer" class="footer-link">Source Code ↗</a></li>
+              <li><a href="https://github.com/sibansal/imposter/issues" target="_blank" rel="noopener noreferrer" class="footer-link">Report an Issue ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Ecosystem</h5>
+            <ul class="footer-links">
+              <li><a href="https://sibansal.dev/" target="_blank" rel="noopener noreferrer" class="footer-link">sibansal.dev ↗</a></li>
+              <li><a href="https://onesync.sibansal.dev/" target="_blank" rel="noopener noreferrer" class="footer-link">OneSync ↗</a></li>
+              <li><a href="https://github.com/sibansal" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Imposter. All rights reserved.</span>
+          <span class="footer-author">Crafted by <a href="https://sibansal.dev/" target="_blank" rel="noopener noreferrer">sibansal.dev</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
